@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>跨年倒计时 · 迈向新年</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M32 8l3.8 16.2L52 28l-16.2 3.8L32 48l-3.8-16.2L12 28l16.2-3.8z' fill='%23f7dc8a'/%3E%3Ccircle cx='47' cy='15' r='3' fill='%23ff4d3d'/%3E%3C/svg%3E">
+  <title>跨年倒计时 · 喜迎丁未羊年</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070d'/%3E%3Cpath d='M20 26c-4-8 2-14 8-10M44 26c4-8-2-14-8-10' stroke='%23f7dc8a' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='36' r='13' fill='%23fff5d6'/%3E%3Ccircle cx='27' cy='35' r='2' fill='%2306070d'/%3E%3Ccircle cx='37' cy='35' r='2' fill='%2306070d'/%3E%3Cpath d='M29 41q3 3 6 0' stroke='%23d94233' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Mono:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #06070c;
-      --bg-mid: #0d101b;
-      --surface-glass: rgba(255, 248, 232, 0.06);
-      --border-subtle: rgba(247, 220, 138, 0.18);
-      --gold-bright: #fff5d6;
+      --bg-deep: #06070d;
+      --bg-mid: #10121e;
+      --surface-glass: rgba(255, 246, 224, 0.06);
+      --border-subtle: rgba(244, 208, 118, 0.22);
+      --gold-bright: #fff6d8;
       --gold-core: #f0c96e;
-      --gold-deep: #c98e2b;
+      --gold-deep: #c5872a;
+      --vermilion: #de4636;
+      --vermilion-soft: rgba(222, 70, 54, 0.22);
       --ivory: #fbf7ee;
-      --crimson: #ff4d3d;
-      --text-muted: #969088;
+      --text-muted: #9c948a;
       --font-num: 'Bebas Neue', 'DIN Condensed', 'Impact', 'Arial Narrow', sans-serif;
+      --font-callig: 'Ma Shan Zheng', 'Noto Serif SC', 'STKaiti', serif;
       --font-serif-cn: 'Noto Serif SC', 'Songti SC', 'STSong', 'PingFang SC', serif;
-      --font-serif-en: 'Cormorant Garamond', Georgia, serif;
       --font-mono: 'DM Mono', 'SFMono-Regular', Consolas, monospace;
       --font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
     }
@@ -54,7 +55,7 @@
       position: relative;
     }
 
-    /* 背景画布（星空 + 烟花） */
+    /* 背景 Canvas（星尘 + 飘落金梅 + 祥云瑞羊 + 烟花） */
     #skyCanvas {
       position: fixed;
       inset: 0;
@@ -64,17 +65,18 @@
       pointer-events: none;
     }
 
-    /* 中央聚焦柔光 + 极细微颗粒质感 */
+    /* 中央柔光 + 细腻纸感颗粒 */
     .ambient-glow {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 49%, rgba(232, 179, 78, 0.17) 0%, rgba(180, 118, 36, 0.06) 26%, transparent 58%),
-        radial-gradient(ellipse at 18% 15%, rgba(46, 62, 114, 0.24) 0%, transparent 48%),
-        radial-gradient(ellipse at 84% 85%, rgba(128, 44, 44, 0.16) 0%, transparent 46%);
-      transition: opacity 0.8s ease, background 0.8s ease;
+        radial-gradient(circle at 50% 49%, rgba(232, 179, 78, 0.18) 0%, rgba(185, 118, 42, 0.07) 26%, transparent 58%),
+        radial-gradient(ellipse at 14% 18%, rgba(164, 46, 38, 0.16) 0%, transparent 44%),
+        radial-gradient(ellipse at 86% 82%, rgba(142, 54, 40, 0.14) 0%, transparent 46%),
+        radial-gradient(ellipse at 82% 16%, rgba(56, 68, 118, 0.2) 0%, transparent 45%);
+      transition: background 0.8s ease;
     }
 
     .ambient-glow::after {
@@ -90,21 +92,97 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(circle at center, transparent 52%, rgba(3, 4, 8, 0.72) 100%);
+      background: radial-gradient(circle at center, transparent 50%, rgba(3, 4, 8, 0.74) 100%);
     }
 
     body.is-final-countdown .ambient-glow {
       background:
-        radial-gradient(circle at 50% 49%, rgba(255, 86, 56, 0.24) 0%, rgba(240, 175, 72, 0.1) 30%, transparent 62%),
-        radial-gradient(ellipse at 20% 20%, rgba(140, 38, 32, 0.22) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(180, 96, 32, 0.18) 0%, transparent 50%);
+        radial-gradient(circle at 50% 49%, rgba(226, 68, 52, 0.26) 0%, rgba(240, 168, 72, 0.1) 30%, transparent 62%),
+        radial-gradient(ellipse at 18% 18%, rgba(180, 42, 32, 0.22) 0%, transparent 48%),
+        radial-gradient(ellipse at 82% 82%, rgba(195, 92, 36, 0.18) 0%, transparent 48%);
     }
 
     body.is-celebrating .ambient-glow {
       background:
-        radial-gradient(circle at 50% 48%, rgba(247, 208, 114, 0.22) 0%, rgba(214, 86, 54, 0.1) 32%, transparent 66%),
-        radial-gradient(ellipse at 15% 20%, rgba(210, 72, 54, 0.2) 0%, transparent 48%),
-        radial-gradient(ellipse at 85% 25%, rgba(232, 184, 86, 0.18) 0%, transparent 48%);
+        radial-gradient(circle at 50% 46%, rgba(247, 204, 108, 0.24) 0%, rgba(218, 72, 48, 0.14) 32%, transparent 66%),
+        radial-gradient(ellipse at 16% 20%, rgba(212, 62, 46, 0.22) 0%, transparent 48%),
+        radial-gradient(ellipse at 84% 22%, rgba(232, 184, 86, 0.2) 0%, transparent 48%);
+    }
+
+    /* 背景极淡国风祥云暗纹（左右对称点缀） */
+    .side-clouds {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .side-cloud {
+      position: absolute;
+      width: clamp(120px, 18vw, 260px);
+      opacity: 0.09;
+      color: var(--gold-core);
+    }
+
+    .side-cloud.left {
+      left: -2%;
+      top: 24%;
+      animation: cloudDriftLeft 11s ease-in-out infinite alternate;
+    }
+
+    .side-cloud.right {
+      right: -2%;
+      bottom: 24%;
+      transform: scaleX(-1);
+      animation: cloudDriftRight 12s ease-in-out infinite alternate;
+    }
+
+    /* 顶部左右精致国风小红灯笼 */
+    .lanterns {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 clamp(14px, 4vw, 60px);
+    }
+
+    .lantern-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+    }
+
+    .lantern-wrap.left {
+      margin-left: clamp(0px, 1.5vw, 26px);
+      animation: lanternSway 4.6s ease-in-out infinite alternate;
+    }
+
+    .lantern-wrap.right {
+      margin-right: clamp(0px, 1.5vw, 26px);
+      animation: lanternSway 5.2s ease-in-out infinite alternate-reverse;
+    }
+
+    .lantern-rope {
+      width: 1.5px;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(240, 201, 110, 0.1), rgba(240, 201, 110, 0.65));
+    }
+
+    .lantern-wrap.right .lantern-rope {
+      height: 34px;
+    }
+
+    .lantern-svg {
+      width: clamp(34px, 4.2vw, 54px);
+      height: auto;
+      filter: drop-shadow(0 4px 18px rgba(222, 70, 54, 0.45));
+      opacity: 0.92;
     }
 
     /* 顶部信息栏 */
@@ -114,27 +192,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: clamp(14px, 2.4vh, 26px) clamp(16px, 3.5vw, 44px);
+      gap: 10px;
+      padding: clamp(14px, 2.4vh, 24px) clamp(16px, 3.5vw, 44px);
     }
 
-    .clock-pill,
-    .target-meta {
+    .clock-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: var(--font-mono);
-      font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+      font-size: clamp(0.7rem, 1.35vw, 0.84rem);
       color: var(--text-muted);
       letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(10, 12, 20, 0.55);
+      border: 1px solid rgba(244, 208, 118, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 10px var(--crimson);
+      background: var(--vermilion);
+      box-shadow: 0 0 10px var(--vermilion);
       animation: livePulse 1.6s ease-in-out infinite;
       flex-shrink: 0;
     }
@@ -153,36 +236,66 @@
     .top-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .target-badge {
-      padding: 6px 13px;
+    /* 元旦 / 羊年春节 切换胶囊 */
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
       border-radius: 999px;
-      background: var(--surface-glass);
+      background: rgba(12, 14, 24, 0.72);
       border: 1px solid var(--border-subtle);
-      color: var(--gold-core);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: clamp(0.7rem, 1.35vw, 0.8rem);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: background 0.22s ease, color 0.22s ease;
       white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(222, 70, 54, 0.3), rgba(240, 201, 110, 0.24));
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(244, 208, 118, 0.35);
+    }
+
+    .mode-btn:hover:not(.active) {
+      color: var(--ivory);
     }
 
     .ghost-btn {
       appearance: none;
-      border: 1px solid rgba(247, 220, 138, 0.26);
-      background: rgba(255, 248, 232, 0.05);
+      border: 1px solid rgba(244, 208, 118, 0.28);
+      background: rgba(255, 246, 224, 0.05);
       color: var(--gold-bright);
       font-family: var(--font-ui);
       font-size: clamp(0.72rem, 1.4vw, 0.82rem);
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       letter-spacing: 0.06em;
       transition: background 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
       white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .ghost-btn:hover {
-      background: rgba(247, 220, 138, 0.14);
-      border-color: rgba(247, 220, 138, 0.55);
+      background: rgba(244, 208, 118, 0.15);
+      border-color: rgba(244, 208, 118, 0.6);
       transform: translateY(-1px);
     }
 
@@ -190,13 +303,13 @@
       transform: translateY(0);
     }
 
-    /* 中央主舞台（严格居中） */
+    /* 中央主舞台（严格居中、视觉焦点） */
     .stage {
       position: relative;
       z-index: 10;
       display: grid;
       place-items: center;
-      padding: 0 clamp(12px, 3vw, 36px);
+      padding: 0 clamp(10px, 2.5vw, 32px);
       text-align: center;
     }
 
@@ -208,7 +321,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      animation: stageEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: stageEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .countdown-view[hidden],
@@ -216,42 +329,76 @@
       display: none;
     }
 
-    /* 顶部装饰眉标 */
-    .eyebrow {
+    /* 瑞羊卷角祥云冠冕图腾 */
+    .horn-emblem {
+      width: clamp(170px, 28vw, 290px);
+      height: auto;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 0 16px rgba(240, 201, 110, 0.34));
+      animation: emblemGlow 3.6s ease-in-out infinite alternate;
+    }
+
+    /* 丁未羊年眉标与红金小印章 */
+    .eyebrow-row {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: clamp(10px, 1.8vw, 18px);
       margin-bottom: clamp(10px, 2vh, 20px);
     }
 
     .eyebrow-line {
-      width: clamp(22px, 4.5vw, 54px);
+      width: clamp(22px, 4.5vw, 58px);
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(240, 201, 110, 0.7));
+      background: linear-gradient(90deg, transparent, rgba(240, 201, 110, 0.72));
     }
 
     .eyebrow-line:last-child {
-      background: linear-gradient(90deg, rgba(240, 201, 110, 0.7), transparent);
+      background: linear-gradient(90deg, rgba(240, 201, 110, 0.72), transparent);
     }
 
-    .eyebrow-en {
-      font-family: var(--font-mono);
-      font-size: clamp(0.68rem, 1.4vw, 0.88rem);
-      letter-spacing: 0.34em;
-      color: var(--gold-core);
-      text-indent: 0.34em;
+    .zodiac-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif-cn);
+      font-weight: 600;
+      font-size: clamp(0.84rem, 1.7vw, 1.05rem);
+      letter-spacing: 0.24em;
+      color: var(--gold-bright);
+    }
+
+    .zodiac-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1.5px solid var(--vermilion);
+      background: rgba(222, 70, 54, 0.22);
+      color: #ffd9c4;
+      font-family: var(--font-callig);
+      font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+      letter-spacing: 0.12em;
+      line-height: 1.25;
+      box-shadow: 0 0 12px rgba(222, 70, 54, 0.28);
     }
 
     /* 主标题 */
     .headline {
       font-family: var(--font-serif-cn);
       font-weight: 900;
-      font-size: clamp(1.35rem, 3.8vw, 3rem);
-      letter-spacing: 0.16em;
+      font-size: clamp(1.35rem, 3.9vw, 3.15rem);
+      letter-spacing: 0.14em;
       color: var(--ivory);
-      margin-bottom: clamp(16px, 3.2vh, 34px);
+      margin-bottom: clamp(14px, 2.8vh, 30px);
       line-height: 1.25;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.14em;
+      flex-wrap: wrap;
       transition: color 0.4s ease;
     }
 
@@ -260,12 +407,19 @@
       font-weight: 400;
       font-size: 1.24em;
       letter-spacing: 0.06em;
-      padding: 0 0.12em;
-      background: linear-gradient(180deg, #fffaf0 0%, #f7dc8a 60%, #d89b3c 100%);
+      padding: 0 0.1em;
+      background: linear-gradient(180deg, #fffaf0 0%, #f8de92 56%, #d9983b 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 18px rgba(247, 220, 138, 0.35));
+      filter: drop-shadow(0 0 18px rgba(247, 220, 138, 0.38));
+    }
+
+    .zodiac-name-hl {
+      background: linear-gradient(180deg, #fff7e2 0%, #f5cd74 65%, #e0674a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     body.is-final-countdown .headline {
@@ -277,7 +431,7 @@
       display: inline-flex;
       align-items: flex-start;
       justify-content: center;
-      gap: clamp(0.14em, 0.7vw, 0.55em);
+      gap: clamp(0.12em, 0.65vw, 0.5em);
       font-family: var(--font-num);
       line-height: 0.86;
       font-variant-numeric: tabular-nums;
@@ -286,19 +440,19 @@
 
     /* 4位模式：天 : 时 : 分 : 秒 */
     .countdown-display.has-days {
-      font-size: clamp(3.45rem, 13.8vw, 11.5rem);
+      font-size: clamp(3.35rem, 13.6vw, 11.4rem);
     }
 
-    /* 跨年当天不足24小时模式：时 : 分 : 秒 进一步放大！ */
+    /* 跨年当天不足24小时模式：时 : 分 : 秒 巨幅放大！ */
     .countdown-display.hours-only {
-      font-size: clamp(4.7rem, 18.5vw, 15rem);
-      gap: clamp(0.18em, 1.2vw, 0.85em);
+      font-size: clamp(4.6rem, 18.4vw, 15rem);
+      gap: clamp(0.16em, 1.1vw, 0.8em);
     }
 
     .time-group-wrap {
       display: inline-flex;
       align-items: flex-start;
-      gap: clamp(0.14em, 0.7vw, 0.55em);
+      gap: clamp(0.12em, 0.65vw, 0.5em);
     }
 
     .countdown-display.hours-only .time-group-wrap {
@@ -317,20 +471,20 @@
       min-width: 1.06em;
       text-align: center;
       letter-spacing: 0.02em;
-      background: linear-gradient(180deg, #fffdf8 0%, #fce7b4 36%, #eab95a 76%, #c88a26 100%);
+      background: linear-gradient(180deg, #fffdf8 0%, #fce8b6 35%, #eab958 76%, #c68626 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 34px rgba(235, 185, 92, 0.28));
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 34px rgba(235, 185, 92, 0.3));
       transition: filter 0.35s ease;
       font-synthesis: none;
     }
 
     body.is-final-countdown .digits {
-      background: linear-gradient(180deg, #fff8f2 0%, #ffc7a3 35%, #ff6f52 78%, #e63625 100%);
+      background: linear-gradient(180deg, #fff8f2 0%, #ffc7a3 34%, #ff6b50 78%, #dc3424 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 42px rgba(255, 86, 56, 0.5));
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 44px rgba(255, 86, 56, 0.52));
     }
 
     .digits.tick-flash {
@@ -342,19 +496,19 @@
       padding-top: 0.08em;
       font-size: 0.62em;
       color: var(--gold-core);
-      opacity: 0.72;
-      text-shadow: 0 0 20px rgba(240, 201, 110, 0.45);
+      opacity: 0.74;
+      text-shadow: 0 0 20px rgba(240, 201, 110, 0.48);
       animation: colonBreathe 2s ease-in-out infinite;
     }
 
     .unit-label {
-      margin-top: clamp(8px, 1.4vh, 16px);
+      margin-top: clamp(8px, 1.35vh, 15px);
       font-family: var(--font-serif-cn);
       font-weight: 600;
-      font-size: clamp(0.78rem, 1.8vw, 1.25rem);
+      font-size: clamp(0.78rem, 1.75vw, 1.22rem);
       letter-spacing: 0.34em;
       text-indent: 0.34em;
-      color: rgba(247, 220, 138, 0.84);
+      color: rgba(247, 220, 138, 0.86);
       line-height: 1;
     }
 
@@ -367,20 +521,20 @@
       height: 120px;
       margin: -60px 0 0 -60px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 130, 96, 0.65);
+      border: 1.5px solid rgba(255, 130, 96, 0.68);
       pointer-events: none;
       z-index: 5;
       animation: shockwave 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 毫秒级流光精度细线 */
+    /* 亚秒级鎏金流光细线 */
     .precision-track {
       position: relative;
-      width: min(560px, 76vw);
+      width: min(540px, 76vw);
       height: 2px;
-      margin-top: clamp(20px, 3.6vh, 36px);
+      margin-top: clamp(18px, 3.3vh, 32px);
       border-radius: 999px;
-      background: rgba(247, 220, 138, 0.14);
+      background: rgba(244, 208, 118, 0.15);
       overflow: visible;
     }
 
@@ -389,8 +543,8 @@
       width: 100%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(240, 201, 110, 0.25), var(--gold-bright), var(--gold-core));
-      box-shadow: 0 0 14px rgba(247, 220, 138, 0.6);
+      background: linear-gradient(90deg, rgba(240, 201, 110, 0.22), var(--gold-bright), var(--gold-core));
+      box-shadow: 0 0 14px rgba(247, 220, 138, 0.65);
       transform-origin: left center;
       transform: scaleX(0);
       will-change: transform;
@@ -410,61 +564,141 @@
     }
 
     body.is-final-countdown .precision-fill {
-      background: linear-gradient(90deg, rgba(255, 77, 61, 0.25), #ffd1bd, #ff573d);
-      box-shadow: 0 0 16px rgba(255, 87, 61, 0.75);
+      background: linear-gradient(90deg, rgba(222, 70, 54, 0.25), #ffd1bd, #ff523b);
+      box-shadow: 0 0 16px rgba(255, 82, 59, 0.78);
     }
 
-    /* 祝福语 */
-    .blessing-text {
-      margin-top: clamp(16px, 3vh, 28px);
+    /* 可点击切换的羊年吉祥祝福语 */
+    .blessing-btn {
+      margin-top: clamp(14px, 2.6vh, 24px);
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(251, 247, 238, 0.82);
       font-family: var(--font-serif-cn);
       font-weight: 600;
-      font-size: clamp(0.9rem, 2.1vw, 1.25rem);
-      letter-spacing: 0.2em;
-      color: rgba(251, 247, 238, 0.78);
+      font-size: clamp(0.88rem, 2vw, 1.2rem);
+      letter-spacing: 0.18em;
       line-height: 1.7;
-      max-width: 90vw;
+      max-width: 92vw;
+      padding: 4px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      transition: color 0.25s ease, background 0.25s ease;
     }
 
-    /* 跨年盛典视图 */
+    .blessing-btn:hover {
+      color: var(--gold-bright);
+      background: rgba(244, 208, 118, 0.08);
+    }
+
+    .blessing-btn .swap-hint {
+      font-family: var(--font-ui);
+      font-size: 0.72em;
+      letter-spacing: 0.06em;
+      color: rgba(240, 201, 110, 0.55);
+      border: 1px solid rgba(240, 201, 110, 0.28);
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .blessing-text-anim {
+      animation: blessingFade 0.45s ease;
+    }
+
+    /* 点击放烟花时飘出的羊年金字祝福 */
+    .floating-blessing {
+      position: fixed;
+      left: 50%;
+      top: 26%;
+      transform: translateX(-50%);
+      z-index: 12;
+      pointer-events: none;
+      font-family: var(--font-callig);
+      font-size: clamp(2.1rem, 5.5vw, 4rem);
+      letter-spacing: 0.18em;
+      background: linear-gradient(180deg, #fffdf6 0%, #f8dc8c 60%, #e5953a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 24px rgba(240, 201, 110, 0.45));
+      animation: floatBlessUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: nowrap;
+    }
+
+    /* 跨年盛典视图（含原创鎏金小瑞羊） */
     .celebration-view {
       cursor: pointer;
     }
 
-    .celeb-year {
-      font-family: var(--font-num);
-      font-size: clamp(6.5rem, 21vw, 17rem);
-      line-height: 0.86;
-      letter-spacing: 0.04em;
-      margin: 4px 0 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #fce8b5 34%, #eab44e 72%, #d1573a 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 46px rgba(247, 208, 114, 0.42));
-      animation: yearShine 3.6s ease-in-out infinite alternate;
+    .mascot-wrap {
+      width: clamp(150px, 22vh, 230px);
+      height: auto;
+      margin-bottom: 4px;
+      animation: mascotFloat 3.4s ease-in-out infinite;
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 26px rgba(240, 201, 110, 0.28));
     }
 
     .celeb-title {
-      font-family: var(--font-serif-cn);
-      font-weight: 900;
-      font-size: clamp(2.1rem, 6.2vw, 4.8rem);
-      letter-spacing: 0.26em;
-      text-indent: 0.26em;
-      background: linear-gradient(90deg, #fff8e7 0%, #f7dc8a 45%, #fff8e7 100%);
-      background-size: 200% auto;
+      font-family: var(--font-callig);
+      font-size: clamp(2.5rem, 7.2vw, 5.4rem);
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 0%, #fce5ab 38%, #ebb44c 74%, #e0523c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 24px rgba(247, 220, 138, 0.35));
-      animation: shimmerText 4s linear infinite;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 34px rgba(247, 208, 114, 0.42));
+      animation: shimmerText 4.2s linear infinite;
+    }
+
+    .celeb-year-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .celeb-year {
+      font-family: var(--font-num);
+      font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(240, 201, 110, 0.45);
+    }
+
+    .celeb-zodiac-pill {
+      font-family: var(--font-serif-cn);
+      font-weight: 600;
+      font-size: clamp(0.82rem, 1.8vw, 1.05rem);
+      letter-spacing: 0.22em;
+      color: #ffe6c7;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(222, 70, 54, 0.42), rgba(196, 128, 42, 0.34));
+      border: 1px solid rgba(247, 220, 138, 0.45);
+      box-shadow: 0 0 18px rgba(222, 70, 54, 0.28);
+    }
+
+    .celeb-blessing {
+      margin-top: clamp(10px, 2vh, 18px);
+      font-family: var(--font-serif-cn);
+      font-weight: 600;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      letter-spacing: 0.22em;
+      color: rgba(255, 246, 224, 0.9);
     }
 
     .celeb-hint {
-      margin-top: clamp(18px, 3.2vh, 30px);
-      font-size: clamp(0.75rem, 1.5vw, 0.88rem);
-      letter-spacing: 0.18em;
-      color: rgba(247, 220, 138, 0.65);
+      margin-top: clamp(12px, 2.4vh, 22px);
+      font-size: clamp(0.74rem, 1.4vw, 0.86rem);
+      letter-spacing: 0.16em;
+      color: rgba(247, 220, 138, 0.68);
       animation: fadeBlink 2.8s ease-in-out infinite;
     }
 
@@ -474,29 +708,29 @@
       z-index: 10;
       display: flex;
       justify-content: center;
-      padding: clamp(14px, 2.5vh, 26px) 16px clamp(18px, 3vh, 30px);
+      padding: clamp(12px, 2.2vh, 22px) 14px clamp(16px, 2.8vh, 28px);
     }
 
     .control-dock {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(14, 17, 28, 0.72);
+      background: rgba(13, 15, 25, 0.76);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
 
     .ctrl-btn {
       appearance: none;
       border: none;
       background: transparent;
-      color: rgba(251, 247, 238, 0.85);
+      color: rgba(251, 247, 238, 0.88);
       font-family: var(--font-ui);
-      font-size: clamp(0.76rem, 1.5vw, 0.86rem);
+      font-size: clamp(0.75rem, 1.45vw, 0.85rem);
       padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
@@ -519,12 +753,12 @@
     }
 
     .ctrl-btn:hover {
-      background: rgba(247, 220, 138, 0.14);
+      background: rgba(244, 208, 118, 0.15);
       color: var(--gold-bright);
     }
 
     .ctrl-btn.active {
-      background: rgba(247, 220, 138, 0.2);
+      background: rgba(244, 208, 118, 0.22);
       color: var(--gold-bright);
     }
 
@@ -539,13 +773,13 @@
     }
 
     @keyframes secondTick {
-      0%   { transform: scale(1.055); filter: drop-shadow(0 0 42px rgba(255, 244, 205, 0.7)); }
+      0%   { transform: scale(1.055); filter: drop-shadow(0 0 42px rgba(255, 244, 205, 0.72)); }
       100% { transform: scale(1); }
     }
 
     @keyframes colonBreathe {
       0%, 100% { opacity: 0.35; }
-      50%      { opacity: 0.95; }
+      50%      { opacity: 0.96; }
     }
 
     @keyframes livePulse {
@@ -554,18 +788,38 @@
     }
 
     @keyframes shockwave {
-      0%   { transform: scale(1); opacity: 0.85; }
-      100% { transform: scale(6.5); opacity: 0; }
+      0%   { transform: scale(1); opacity: 0.88; }
+      100% { transform: scale(6.8); opacity: 0; }
     }
 
-    @keyframes yearShine {
-      0%   { filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 28px rgba(247, 208, 114, 0.35)); }
-      100% { filter: drop-shadow(0 12px 34px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 56px rgba(255, 130, 82, 0.58)); }
+    @keyframes emblemGlow {
+      0%   { filter: drop-shadow(0 0 10px rgba(240, 201, 110, 0.24)); }
+      100% { filter: drop-shadow(0 0 22px rgba(240, 201, 110, 0.52)); }
+    }
+
+    @keyframes lanternSway {
+      0%   { transform: rotate(-4.5deg); }
+      100% { transform: rotate(4.5deg); }
+    }
+
+    @keyframes cloudDriftLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(18px); }
+    }
+
+    @keyframes cloudDriftRight {
+      0%   { transform: scaleX(-1) translateX(0); }
+      100% { transform: scaleX(-1) translateX(18px); }
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
     }
 
     @keyframes shimmerText {
-      0%   { background-position: 0% center; }
-      100% { background-position: 200% center; }
+      0%, 100% { filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 26px rgba(247, 208, 114, 0.36)); }
+      50%      { filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 46px rgba(255, 114, 78, 0.52)); }
     }
 
     @keyframes fadeBlink {
@@ -573,45 +827,81 @@
       50%      { opacity: 0.95; }
     }
 
+    @keyframes blessingFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatBlessUp {
+      0%   { opacity: 0; transform: translate(-50%, 18px) scale(0.92); }
+      18%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      75%  { opacity: 1; transform: translate(-50%, -22px) scale(1.03); }
+      100% { opacity: 0; transform: translate(-50%, -52px) scale(1.05); }
+    }
+
     /* 移动端与矮屏适配 */
-    @media (max-width: 640px) {
-      .target-meta {
+    @media (max-width: 680px) {
+      .lanterns {
+        display: none;
+      }
+      .side-cloud {
+        opacity: 0.055;
+      }
+      .live-date {
         display: none;
       }
       .top-bar {
-        padding: 14px 16px;
+        padding: 12px 12px;
+        gap: 6px;
+      }
+      .top-right {
+        gap: 6px;
+      }
+      .mode-btn {
+        padding: 5px 9px;
+      }
+      .ghost-btn {
+        padding: 6px 10px;
       }
       .countdown-display.has-days {
-        font-size: clamp(3.1rem, 14.6vw, 5.8rem);
+        font-size: clamp(3rem, 14.5vw, 5.8rem);
       }
       .countdown-display.hours-only {
-        font-size: clamp(4.4rem, 19.5vw, 7.6rem);
+        font-size: clamp(4.3rem, 19.4vw, 7.6rem);
       }
-      .blessing-text {
-        letter-spacing: 0.12em;
-        padding: 0 8px;
+      .blessing-btn {
+        letter-spacing: 0.1em;
+        padding: 0 6px;
+      }
+      .blessing-btn .swap-hint {
+        display: none;
       }
       .ctrl-btn {
         padding: 7px 12px;
       }
     }
 
-    @media (max-height: 540px) {
-      .eyebrow { margin-bottom: 6px; }
-      .headline { margin-bottom: 12px; font-size: clamp(1.1rem, 3vw, 1.8rem); }
-      .countdown-display.has-days { font-size: clamp(3rem, 11vh, 6.2rem); }
-      .countdown-display.hours-only { font-size: clamp(4rem, 15vh, 8.5rem); }
-      .precision-track { margin-top: 14px; }
-      .blessing-text { margin-top: 10px; }
-      .unit-label { margin-top: 6px; }
+    @media (max-height: 560px) {
+      .horn-emblem { width: clamp(120px, 20vh, 175px); margin-bottom: 0; }
+      .eyebrow-row { margin-bottom: 6px; }
+      .headline { margin-bottom: 10px; font-size: clamp(1.1rem, 3vh, 1.8rem); }
+      .countdown-display.has-days { font-size: clamp(2.9rem, 10.5vh, 5.8rem); }
+      .countdown-display.hours-only { font-size: clamp(3.8rem, 14.5vh, 8rem); }
+      .precision-track { margin-top: 12px; }
+      .blessing-btn { margin-top: 8px; }
+      .unit-label { margin-top: 5px; }
+      .mascot-wrap { width: clamp(105px, 24vh, 150px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .digits.tick-flash,
       .colon,
       .live-dot,
+      .horn-emblem,
+      .lantern-wrap,
+      .side-cloud,
+      .mascot-wrap,
       .celeb-title,
-      .celeb-year,
       .celeb-hint {
         animation: none !important;
       }
@@ -623,7 +913,61 @@
   <div class="ambient-glow" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
-  <!-- 顶部时间与目标栏 -->
+  <!-- 背景极淡国风祥云暗纹 -->
+  <div class="side-clouds" aria-hidden="true">
+    <svg class="side-cloud left" viewBox="0 0 240 90" fill="none">
+      <path d="M12 66h178c22 0 36-12 36-27 0-13-11-22-25-22-10 0-18 5-22 12-6-14-18-23-35-23-18 0-32 11-37 26-6-6-14-9-24-9-17 0-31 11-34 25H12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M46 76h120" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="side-cloud right" viewBox="0 0 240 90" fill="none">
+      <path d="M12 66h178c22 0 36-12 36-27 0-13-11-22-25-22-10 0-18 5-22 12-6-14-18-23-35-23-18 0-32 11-37 26-6-6-14-9-24-9-17 0-31 11-34 25H12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M46 76h120" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- 顶部左右摇曳国风小红灯笼 -->
+  <div class="lanterns" aria-hidden="true">
+    <div class="lantern-wrap left">
+      <div class="lantern-rope"></div>
+      <svg class="lantern-svg" viewBox="0 0 64 96" fill="none">
+        <rect x="22" y="16" width="20" height="5" rx="2" fill="#f2ca72"/>
+        <ellipse cx="32" cy="42" rx="22" ry="23" fill="url(#lanternRedL)"/>
+        <path d="M32 19c-8 6-8 40 0 46M32 19c8 6 8 40 0 46M12 42h40" stroke="#f6d78a" stroke-width="1.2" stroke-opacity="0.45"/>
+        <path d="M32 30l2.4 4.8 5.3.8-3.8 3.7.9 5.3L32 42.1l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8L32 30z" fill="#fff2c4" fill-opacity="0.88"/>
+        <rect x="22" y="63" width="20" height="5" rx="2" fill="#f2ca72"/>
+        <line x1="32" y1="68" x2="32" y2="78" stroke="#f2ca72" stroke-width="2"/>
+        <path d="M27 78h10l2 15H25l2-15z" fill="#de4636"/>
+        <defs>
+          <radialGradient id="lanternRedL" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ff6a52"/>
+            <stop offset="65%" stop-color="#cf3428"/>
+            <stop offset="100%" stop-color="#8f1d17"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="lantern-wrap right">
+      <div class="lantern-rope"></div>
+      <svg class="lantern-svg" viewBox="0 0 64 96" fill="none">
+        <rect x="22" y="16" width="20" height="5" rx="2" fill="#f2ca72"/>
+        <ellipse cx="32" cy="42" rx="22" ry="23" fill="url(#lanternRedR)"/>
+        <path d="M32 19c-8 6-8 40 0 46M32 19c8 6 8 40 0 46M12 42h40" stroke="#f6d78a" stroke-width="1.2" stroke-opacity="0.45"/>
+        <path d="M32 30l2.4 4.8 5.3.8-3.8 3.7.9 5.3L32 42.1l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8L32 30z" fill="#fff2c4" fill-opacity="0.88"/>
+        <rect x="22" y="63" width="20" height="5" rx="2" fill="#f2ca72"/>
+        <line x1="32" y1="68" x2="32" y2="78" stroke="#f2ca72" stroke-width="2"/>
+        <path d="M27 78h10l2 15H25l2-15z" fill="#de4636"/>
+        <defs>
+          <radialGradient id="lanternRedR" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ff6a52"/>
+            <stop offset="65%" stop-color="#cf3428"/>
+            <stop offset="100%" stop-color="#8f1d17"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 顶部时间与模式栏 -->
   <header class="top-bar">
     <div class="clock-pill">
       <span class="live-dot" aria-hidden="true"></span>
@@ -631,23 +975,64 @@
       <span id="liveClock" class="live-time">00:00:00</span>
     </div>
     <div class="top-right">
-      <div class="target-meta">
-        <span id="targetDateBadge" class="target-badge">目标 · 2027.01.01 00:00</span>
+      <div class="mode-switch" role="group" aria-label="切换倒计时节点">
+        <button id="modeNyBtn" class="mode-btn active" type="button">元旦跨年</button>
+        <button id="modeCnyBtn" class="mode-btn" type="button">羊年春节</button>
       </div>
       <button id="previewBtn" class="ghost-btn" type="button">预览跨年</button>
     </div>
   </header>
 
-  <!-- 正中央核心倒计时 / 跨年盛典 -->
+  <!-- 正中央核心倒计时 / 瑞羊盛典 -->
   <main class="stage">
-    <section id="countdownView" class="countdown-view" aria-label="跨年倒计时">
-      <div class="eyebrow">
+    <section id="countdownView" class="countdown-view" aria-label="羊年跨年倒计时">
+      <!-- 鎏金瑞羊卷角祥云冠冕 SVG -->
+      <svg class="horn-emblem" viewBox="0 0 260 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hornGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff8df"/>
+            <stop offset="50%" stop-color="#f2cc72"/>
+            <stop offset="100%" stop-color="#c68329"/>
+          </linearGradient>
+          <linearGradient id="hornLine" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#f0c96e" stop-opacity="0.2"/>
+            <stop offset="50%" stop-color="#fff5d6"/>
+            <stop offset="100%" stop-color="#f0c96e" stop-opacity="0.2"/>
+          </linearGradient>
+          <!-- 单侧卷羊角与祥云路径 -->
+          <g id="halfHorn">
+            <!-- 主羊角优雅弧线 -->
+            <path d="M146 37C156 36 168 31 175 22C181 14 179 6 171 6C164 6 160 13 165 17C168 19 172 17 171 13" stroke="url(#hornGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 副祥云卷纹 -->
+            <path d="M150 42C162 44 177 42 188 34C196 28 203 31 203 37C203 41 199 43 196 41" stroke="url(#hornGold)" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.85"/>
+            <!-- 飘带延伸细线 -->
+            <path d="M180 48C200 48 222 45 246 45" stroke="url(#hornLine)" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="250" cy="45" r="2.2" fill="#f0c96e" fill-opacity="0.8"/>
+          </g>
+        </defs>
+        <!-- 左右对称羊角祥云 -->
+        <use href="#halfHorn"/>
+        <use href="#halfHorn" transform="translate(260, 0) scale(-1, 1)"/>
+        <!-- 中央如意宝珠与星辰 -->
+        <path d="M130 12L133.8 23.8L145 27.5L133.8 31.2L130 43L126.2 31.2L115 27.5L126.2 23.8L130 12Z" fill="url(#hornGold)"/>
+        <circle cx="130" cy="27.5" r="3.2" fill="#fff9e6"/>
+      </svg>
+
+      <div class="eyebrow-row">
         <span class="eyebrow-line" aria-hidden="true"></span>
-        <span class="eyebrow-en">MIDNIGHT COUNTDOWN</span>
+        <span class="zodiac-tag">
+          <span id="zodiacLabel">丁未羊年 · 2027</span>
+          <span id="zodiacSeal" class="zodiac-seal">瑞羊迎春</span>
+        </span>
         <span class="eyebrow-line" aria-hidden="true"></span>
       </div>
 
-      <h1 id="headline" class="headline">距 <span id="targetYearText" class="year-highlight">2027</span> 年 还有</h1>
+      <h1 id="headline" class="headline">
+        <span>距</span>
+        <span id="targetYearText" class="year-highlight">2027</span>
+        <span id="targetSubText" class="zodiac-name-hl">丁未羊年</span>
+        <span>还有</span>
+      </h1>
 
       <div id="countdownDisplay" class="countdown-display has-days" role="timer" aria-live="off">
         <div id="daysGroup" class="time-group-wrap">
@@ -677,23 +1062,105 @@
         <div id="precisionBar" class="precision-fill"></div>
       </div>
 
-      <p id="blessingText" class="blessing-text">愿新的一年，所念皆如愿，所行皆坦途</p>
+      <button id="blessingBtn" class="blessing-btn" type="button" title="点击切换下一句羊年祝福">
+        <span id="blessingText">瑞羊迎春，三阳开泰，愿新的一年喜气洋洋、万事顺遂</span>
+        <span class="swap-hint">换一句</span>
+      </button>
     </section>
 
-    <section id="celebrationView" class="celebration-view" aria-label="新年快乐" hidden>
-      <div class="eyebrow">
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span class="eyebrow-en">HAPPY NEW YEAR</span>
-        <span class="eyebrow-line" aria-hidden="true"></span>
+    <!-- 跨年盛典视图：原创鎏金祥云小瑞羊 + 书法新年快乐 -->
+    <section id="celebrationView" class="celebration-view" aria-label="羊年新年快乐" hidden>
+      <svg class="mascot-wrap" viewBox="0 0 240 190" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sheepWool" x1="25%" y1="15%" x2="80%" y2="90%">
+            <stop offset="0%" stop-color="#fffdf7"/>
+            <stop offset="65%" stop-color="#faecc8"/>
+            <stop offset="100%" stop-color="#eccd8c"/>
+          </linearGradient>
+          <linearGradient id="sheepHorn" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff5d0"/>
+            <stop offset="55%" stop-color="#edc161"/>
+            <stop offset="100%" stop-color="#b97622"/>
+          </linearGradient>
+          <linearGradient id="scarfRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f25b47"/>
+            <stop offset="100%" stop-color="#c62e22"/>
+          </linearGradient>
+          <linearGradient id="cloudGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f4d688" stop-opacity="0.25"/>
+            <stop offset="50%" stop-color="#fff3cf" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#f4d688" stop-opacity="0.25"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 背后柔和金晕圆光 -->
+        <circle cx="120" cy="92" r="62" fill="#f4cf76" fill-opacity="0.14"/>
+        <circle cx="120" cy="92" r="52" stroke="#f4cf76" stroke-opacity="0.26" stroke-width="1.2" stroke-dasharray="3 5"/>
+
+        <!-- 右上梅花枝点缀 -->
+        <path d="M186 54c10-10 18-20 24-32M196 42c8 1 14-2 20-8" stroke="#d7a85a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="210" cy="22" r="4.5" fill="#f57b6a"/>
+        <circle cx="218" cy="32" r="3.8" fill="#ffd6b8"/>
+        <circle cx="202" cy="31" r="3.4" fill="#f57b6a"/>
+        <circle cx="194" cy="45" r="3.2" fill="#ffd6b8"/>
+
+        <!-- 左上飘落星芒 -->
+        <path d="M46 32l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2z" fill="#fff3cf" fill-opacity="0.9"/>
+        <circle cx="60" cy="54" r="2.2" fill="#f0c96e" fill-opacity="0.8"/>
+
+        <!-- 脚下祥云 -->
+        <path d="M48 160h144c12 0 20-6 20-13 0-7-6-12-14-12-5 0-10 2-13 6-4-8-11-13-20-13s-16 5-19 13H46" fill="url(#cloudGold)" fill-opacity="0.24" stroke="url(#cloudGold)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M72 170h96" stroke="#f0c96e" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+
+        <!-- 对称大卷曲瑞羊角（左） -->
+        <path d="M88 66C72 66 54 57 49 42C45 29 53 18 66 18C77 18 84 27 79 35C75 41 66 40 64 33" stroke="url(#sheepHorn)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M88 66C72 66 54 57 49 42C45 29 53 18 66 18C77 18 84 27 79 35C75 41 66 40 64 33" stroke="#fff4cf" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- 对称大卷曲瑞羊角（右） -->
+        <path d="M152 66C168 66 186 57 191 42C195 29 187 18 174 18C163 18 156 27 161 35C165 41 174 40 176 33" stroke="url(#sheepHorn)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M152 66C168 66 186 57 191 42C195 29 187 18 174 18C163 18 156 27 161 35C165 41 174 40 176 33" stroke="#fff4cf" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- 小瑞羊蓬松云朵身躯 -->
+        <path d="M83 134c-10 0-18-8-18-18 0-6 3-11 8-14-2-8 3-16 12-18 4-9 15-12 23-7 6-6 16-6 22 0 8-5 19-2 23 7 9 2 14 10 12 18 5 3 8 8 8 14 0 10-8 18-18 18H83z" fill="url(#sheepWool)"/>
+
+        <!-- 小耳朵 -->
+        <ellipse cx="84" cy="84" rx="9" ry="5.5" transform="rotate(-22 84 84)" fill="#f6dfa8"/>
+        <ellipse cx="156" cy="84" rx="9" ry="5.5" transform="rotate(22 156 84)" fill="#f6dfa8"/>
+
+        <!-- 蓬松头顶刘海毛 -->
+        <circle cx="108" cy="66" r="11" fill="#fffdf7"/>
+        <circle cx="122" cy="63" r="12" fill="#fffdf7"/>
+        <circle cx="135" cy="67" r="10.5" fill="#fffdf7"/>
+
+        <!-- 温和笑脸 -->
+        <path d="M104 96c2.5-4 7.5-4 10 0" stroke="#3c2a1c" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M126 96c2.5-4 7.5-4 10 0" stroke="#3c2a1c" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- 腮红 -->
+        <ellipse cx="97" cy="105" rx="6.5" ry="3.8" fill="#f48676" fill-opacity="0.52"/>
+        <ellipse cx="143" cy="105" rx="6.5" ry="3.8" fill="#f48676" fill-opacity="0.52"/>
+        <!-- 朱砂鼻与微笑 -->
+        <path d="M116.5 102.5q3.5 4 7 0-1.8 4.5-3.5 4.5t-3.5-4.5z" fill="#de4636"/>
+        <path d="M114 110q6 4.5 12 0" stroke="#7c5238" stroke-width="2.1" stroke-linecap="round"/>
+
+        <!-- 朱砂红围巾 -->
+        <path d="M92 129c10 6 46 6 56 0l-4 12H96l-4-12z" fill="url(#scarfRed)"/>
+        <path d="M132 134l16 10-5 12-13-11 2-11z" fill="#d63c2e"/>
+        <!-- 鎏金小铃铛 -->
+        <circle cx="120" cy="143" r="6.5" fill="url(#sheepHorn)"/>
+        <line x1="120" y1="143" x2="120" y2="149.5" stroke="#8f5716" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+
+      <h2 id="celebTitle" class="celeb-title">新年快乐</h2>
+      <div class="celeb-year-row">
+        <span id="celebYear" class="celeb-year">2027</span>
+        <span id="celebZodiacPill" class="celeb-zodiac-pill">丁未羊年 · 三阳开泰</span>
       </div>
-      <div id="celebYear" class="celeb-year">2027</div>
-      <h2 class="celeb-title">新年快乐</h2>
-      <p id="celebBlessing" class="blessing-text">愿新的一年，所念皆如愿，所行皆坦途</p>
-      <p class="celeb-hint">轻触屏幕任意处，绽放新年烟花</p>
+      <p id="celebBlessing" class="celeb-blessing">瑞羊迎春，三阳开泰，愿新的一年喜气洋洋、万事顺遂</p>
+      <p class="celeb-hint">轻触屏幕任意处，绽放羊年烟花</p>
     </section>
   </main>
 
-  <!-- 底部控制条 -->
+  <!-- 底部精致控制栏 -->
   <footer class="bottom-bar">
     <div class="control-dock">
       <button id="fireworkBtn" class="ctrl-btn" type="button">
@@ -723,13 +1190,29 @@
        网站自定义配置（可按需修改，改完保存即可）
        ========================================================= */
     const CONFIG = {
-      // 留空 null：自动倒计时至下一个元旦（每年 1 月 1 日 00:00:00 本地时间）
-      // 若想固定某个时刻和时区，可填入例如 '2027-01-01T00:00:00+08:00'
+      // 默认倒计时模式：
+      // 'ny'  -> 公历跨年元旦 00:00（2026 跨入 2027 丁未羊年）
+      // 'cny' -> 农历丁未羊年春节（2027年2月6日 正月初一 00:00）
+      defaultMode: 'ny',
+
+      // 若想固定指定日期和时区，可填入例如 '2027-01-01T00:00:00+08:00'
+      // 保持 null 则自动按模式计算
       customTarget: null,
-      // 顶部默认祝福语（可改成你自己的跨年文案）
-      blessing: '愿新的一年，所念皆如愿，所行皆坦途',
-      // 进入元旦庆祝状态的持续时长（小时，默认 24 小时，即 1 月 1 日全天展示新年快乐烟花）
-      celebrationHours: 24
+
+      // 丁未羊年大年初一零点（2027年2月6日 北京时间）
+      cnyTarget: '2027-02-06T00:00:00+08:00',
+
+      // 可点击切换的羊年吉祥祝福语列表（可自由增删或改成你自己的文案）
+      blessings: [
+        '瑞羊迎春，三阳开泰，愿新的一年喜气洋洋、万事顺遂',
+        '吉羊送福，喜气洋洋，愿所念皆如愿，所行皆坦途',
+        '羊角挂春风，福满新岁月，祝你岁岁常欢愉、年年皆胜意',
+        '丁未启新章，瑞羊踏祥云，愿你平安喜乐、好运连连',
+        '三阳开泰千家喜，瑞气盈门万事兴，新年胜旧年'
+      ],
+
+      // 点击「放烟花」时浮现的鎏金书法祝词
+      fireworkMottos: ['三阳开泰', '喜气洋洋', '瑞羊纳福', '吉星高照', '万事胜意']
     };
 
     /* =========================================================
@@ -738,8 +1221,13 @@
     const els = {
       liveDate: document.getElementById('liveDate'),
       liveClock: document.getElementById('liveClock'),
-      targetDateBadge: document.getElementById('targetDateBadge'),
+      modeNyBtn: document.getElementById('modeNyBtn'),
+      modeCnyBtn: document.getElementById('modeCnyBtn'),
+      previewBtn: document.getElementById('previewBtn'),
+      zodiacLabel: document.getElementById('zodiacLabel'),
+      zodiacSeal: document.getElementById('zodiacSeal'),
       targetYearText: document.getElementById('targetYearText'),
+      targetSubText: document.getElementById('targetSubText'),
       headline: document.getElementById('headline'),
       countdownView: document.getElementById('countdownView'),
       celebrationView: document.getElementById('celebrationView'),
@@ -749,10 +1237,12 @@
       minsVal: document.getElementById('minsVal'),
       secsVal: document.getElementById('secsVal'),
       precisionBar: document.getElementById('precisionBar'),
+      blessingBtn: document.getElementById('blessingBtn'),
       blessingText: document.getElementById('blessingText'),
+      celebTitle: document.getElementById('celebTitle'),
       celebYear: document.getElementById('celebYear'),
+      celebZodiacPill: document.getElementById('celebZodiacPill'),
       celebBlessing: document.getElementById('celebBlessing'),
-      previewBtn: document.getElementById('previewBtn'),
       fireworkBtn: document.getElementById('fireworkBtn'),
       soundBtn: document.getElementById('soundBtn'),
       soundLabel: document.getElementById('soundLabel'),
@@ -761,51 +1251,122 @@
       skyCanvas: document.getElementById('skyCanvas')
     };
 
-    els.blessingText.textContent = CONFIG.blessing;
-    els.celebBlessing.textContent = CONFIG.blessing;
-
     /* =========================================================
-       状态与目标时间计算
+       状态管理
        ========================================================= */
+    let activeMode = CONFIG.defaultMode; // 'ny' | 'cny'
+    let blessingIndex = 0;
+    let mottoIndex = 0;
     let isPreviewCelebrating = false;
     let forcePreviewCountdown = false;
     let lastSecondShown = -1;
-    let triggeredMidnightForYear = null;
+    let triggeredMidnightKey = null;
     let soundEnabled = false;
     let audioCtx = null;
+    let currentMode = 'countdown'; // 'countdown' | 'celebration'
 
     function pad2(n) {
       return String(Math.max(0, n)).padStart(2, '0');
     }
 
+    function getBlessing() {
+      return CONFIG.blessings[blessingIndex % CONFIG.blessings.length];
+    }
+
+    function setBlessingUI() {
+      const text = getBlessing();
+      els.blessingText.textContent = text;
+      els.celebBlessing.textContent = text;
+    }
+    setBlessingUI();
+
+    // 点击祝福语切换下一句羊年吉祥话
+    els.blessingBtn.addEventListener('click', () => {
+      blessingIndex = (blessingIndex + 1) % CONFIG.blessings.length;
+      setBlessingUI();
+      els.blessingText.classList.remove('blessing-text-anim');
+      void els.blessingText.offsetWidth;
+      els.blessingText.classList.add('blessing-text-anim');
+    });
+
+    /* =========================================================
+       目标时间计算（支持公历元旦 & 农历丁未羊年春节）
+       ========================================================= */
     function getTargetState(now) {
+      // 用户设置了自定义固定时间
       if (CONFIG.customTarget) {
         const target = new Date(CONFIG.customTarget);
         const targetYear = target.getFullYear();
         const msSince = now.getTime() - target.getTime();
-        const isNewYearPeriod = msSince >= 0 && msSince < CONFIG.celebrationHours * 3600 * 1000;
-        return { target, targetYear, isNewYearPeriod };
+        const isNewYearPeriod = msSince >= 0 && msSince < 24 * 3600 * 1000;
+        return {
+          target,
+          targetYear,
+          zodiacLabel: `丁未羊年 · ${targetYear}`,
+          sealText: activeMode === 'cny' ? '瑞羊贺岁' : '瑞羊迎春',
+          subTitle: activeMode === 'cny' ? '羊年新春' : '丁未羊年',
+          celebTitle: activeMode === 'cny' ? '新春大吉' : '新年快乐',
+          celebPill: activeMode === 'cny' ? '丁未羊年 · 喜气洋洋' : '丁未羊年 · 三阳开泰',
+          isNewYearPeriod,
+          key: `custom-${targetYear}`
+        };
       }
 
+      // 模式二：农历丁未羊年春节（2027年2月6日）
+      if (activeMode === 'cny') {
+        const target = new Date(CONFIG.cnyTarget);
+        const targetYear = 2027;
+        const msSince = now.getTime() - target.getTime();
+        // 正月初一前后 24 小时内进入春节盛典
+        const isNewYearPeriod = msSince >= 0 && msSince < 24 * 3600 * 1000;
+        return {
+          target,
+          targetYear,
+          zodiacLabel: '丁未羊年 · 正月初一',
+          sealText: '瑞羊贺岁',
+          subTitle: '羊年新春',
+          celebTitle: '新春大吉',
+          celebPill: '丁未羊年 · 喜气洋洋',
+          isNewYearPeriod,
+          key: `cny-${targetYear}`
+        };
+      }
+
+      // 模式一：公历跨年元旦 00:00（迈向 2027 丁未羊年）
       const year = now.getFullYear();
-      // 如果是 1 月 1 日当天，自动进入跨年庆祝模式
       if (now.getMonth() === 0 && now.getDate() === 1) {
+        // 1月1日当天展示新年快乐（同时标明丁未羊年主题）
         const target = new Date(year, 0, 1, 0, 0, 0, 0);
-        return { target, targetYear: year, isNewYearPeriod: true };
+        return {
+          target,
+          targetYear: year,
+          zodiacLabel: `丁未羊年 · ${year}`,
+          sealText: '瑞羊迎春',
+          subTitle: '丁未羊年',
+          celebTitle: '新年快乐',
+          celebPill: '丁未羊年 · 三阳开泰',
+          isNewYearPeriod: true,
+          key: `ny-${year}`
+        };
       }
 
-      // 否则倒计时至下一年 1 月 1 日 00:00:00（本地时间）
       const nextYear = year + 1;
       const target = new Date(nextYear, 0, 1, 0, 0, 0, 0);
-      return { target, targetYear: nextYear, isNewYearPeriod: false };
-    }
-
-    function formatDateBadge(date) {
-      return `${date.getFullYear()}.${pad2(date.getMonth() + 1)}.${pad2(date.getDate())} ${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+      return {
+        target,
+        targetYear: nextYear,
+        zodiacLabel: `丁未羊年 · ${nextYear}`,
+        sealText: '瑞羊迎春',
+        subTitle: '丁未羊年',
+        celebTitle: '新年快乐',
+        celebPill: '丁未羊年 · 三阳开泰',
+        isNewYearPeriod: false,
+        key: `ny-${nextYear}`
+      };
     }
 
     /* =========================================================
-       声音合成（Web Audio API，无需外部音频文件）
+       国风清越音效合成（Web Audio API 编钟 / 羊铃音色）
        ========================================================= */
     function ensureAudio() {
       if (!audioCtx) {
@@ -823,22 +1384,39 @@
       if (!audioCtx) return;
 
       const now = audioCtx.currentTime;
+      // 五声音阶宫商角徵羽风格清越风铃/编钟音
+      const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0];
+      const freq = secLeft <= 10
+        ? pentatonic[Math.min(4, 10 - secLeft)]
+        : 587.33;
+
       const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
 
-      // 最后 10 秒逐秒音调轻微上扬，营造紧张感
-      const freq = secLeft <= 10 ? 520 + (10 - secLeft) * 52 : 440;
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
 
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      const overGain = audioCtx.createGain();
+      overGain.gain.setValueAtTime(0.04, now);
+      overGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(secLeft <= 10 ? 0.14 : 0.05, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+      gain.gain.exponentialRampToValueAtTime(secLeft <= 10 ? 0.16 : 0.06, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
 
       osc.connect(gain);
+      overtone.connect(overGain);
+      overGain.connect(gain);
       gain.connect(audioCtx.destination);
+
       osc.start(now);
-      osc.stop(now + 0.3);
+      overtone.start(now);
+      osc.stop(now + 0.36);
+      overtone.stop(now + 0.24);
     }
 
     function playMidnightChime() {
@@ -846,46 +1424,51 @@
       ensureAudio();
       if (!audioCtx) return;
 
-      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+      // 喜庆五声编钟迎新旋律
+      const notes = [523.25, 659.25, 783.99, 880.0, 1046.5, 1318.51];
       const now = audioCtx.currentTime;
 
       notes.forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        const start = now + i * 0.08;
+        const start = now + i * 0.09;
 
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, start);
 
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.12, start + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.8);
+        gain.gain.exponentialRampToValueAtTime(0.13, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.9);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(start);
-        osc.stop(start + 1.9);
+        osc.stop(start + 2.0);
       });
     }
 
     /* =========================================================
-       状态切换辅助
+       视图切换与特效辅助
        ========================================================= */
-    let currentMode = 'countdown'; // 'countdown' | 'celebration'
-
-    function setViewMode(mode, year, isPreview) {
+    function setViewMode(mode, state, isPreview) {
       currentMode = mode;
       if (mode === 'celebration') {
         els.countdownView.hidden = true;
         els.celebrationView.hidden = false;
-        els.celebYear.textContent = year;
+        els.celebTitle.textContent = state.celebTitle;
+        els.celebYear.textContent = state.targetYear;
+        els.celebZodiacPill.textContent = state.celebPill;
+        els.celebBlessing.textContent = getBlessing();
         document.body.classList.add('is-celebrating');
         document.body.classList.remove('is-final-countdown');
         els.previewBtn.textContent = isPreview ? '返回倒计时' : '看倒计时';
       } else {
         els.celebrationView.hidden = true;
         els.countdownView.hidden = false;
-        els.targetYearText.textContent = year;
+        els.zodiacLabel.textContent = state.zodiacLabel;
+        els.zodiacSeal.textContent = state.sealText;
+        els.targetYearText.textContent = state.targetYear;
+        els.targetSubText.textContent = state.subTitle;
         document.body.classList.remove('is-celebrating');
         els.previewBtn.textContent = '预览跨年';
       }
@@ -898,8 +1481,17 @@
       setTimeout(() => ring.remove(), 950);
     }
 
+    function showFloatingMotto(customText) {
+      const text = customText || CONFIG.fireworkMottos[mottoIndex++ % CONFIG.fireworkMottos.length];
+      const el = document.createElement('div');
+      el.className = 'floating-blessing';
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2250);
+    }
+
     /* =========================================================
-       星空与烟花 Canvas 引擎
+       Canvas 夜空引擎：星尘 + 飘落金梅 + 远景祥云小羊 + 烟花
        ========================================================= */
     const ctx = els.skyCanvas.getContext('2d');
     let W = window.innerWidth;
@@ -908,15 +1500,17 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const stars = [];
+    const petals = [];
     const fireworks = [];
     const particles = [];
     const confetti = [];
 
+    // 融合朱砂红、香槟鎏金、暖玉白的中式节庆烟花配色
     const FIREWORK_PALETTES = [
-      ['#fff5d6', '#f7dc8a', '#eab44e', '#ff9b54'],
-      ['#ffd7cc', '#ff6b52', '#ff3b2f', '#ffb38a'],
-      ['#fffaf0', '#f5d28c', '#e8993b', '#ffffff'],
-      ['#ffe3f0', '#ff8eb5', '#f7c873', '#ffffff']
+      ['#fff6d8', '#f7dc8a', '#eab44e', '#ff9c54'],
+      ['#ffe0d6', '#ff6c54', '#e03a2a', '#ffc18a'],
+      ['#fffaf0', '#f4cf76', '#df9134', '#ffe9b8'],
+      ['#ffe8ee', '#f58da0', '#f5cb72', '#ffffff']
     ];
 
     function resizeCanvas() {
@@ -928,20 +1522,56 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
 
-    function initStars() {
+    function initSkyElements() {
       stars.length = 0;
-      const count = Math.min(85, Math.max(38, Math.floor((W * H) / 18000)));
-      for (let i = 0; i < count; i++) {
+      const starCount = Math.min(80, Math.max(36, Math.floor((W * H) / 18000)));
+      for (let i = 0; i < starCount; i++) {
         stars.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          r: Math.random() * 1.5 + 0.35,
+          r: Math.random() * 1.45 + 0.35,
           alpha: Math.random() * 0.65 + 0.2,
           twinkleSpeed: Math.random() * 0.02 + 0.005,
           phase: Math.random() * Math.PI * 2,
-          vy: -(Math.random() * 0.14 + 0.03)
+          vy: -(Math.random() * 0.12 + 0.03)
         });
       }
+
+      petals.length = 0;
+      const petalCount = reducedMotion ? 0 : Math.min(22, Math.max(10, Math.floor(W / 85)));
+      for (let i = 0; i < petalCount; i++) {
+        petals.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 2.4 + 1.8,
+          vy: Math.random() * 0.42 + 0.25,
+          swaySpeed: Math.random() * 0.018 + 0.008,
+          swayAmp: Math.random() * 18 + 10,
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.42 + 0.18,
+          isPlum: Math.random() > 0.45
+        });
+      }
+    }
+
+    // 绘制精致的五瓣小金梅
+    function drawPlumBlossom(x, y, r, alpha, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      for (let k = 0; k < 5; k++) {
+        ctx.rotate((Math.PI * 2) / 5);
+        ctx.beginPath();
+        ctx.ellipse(0, -r * 0.85, r * 0.45, r * 0.78, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#f7dc8a';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.26, 0, Math.PI * 2);
+      ctx.fillStyle = '#ff7b66';
+      ctx.fill();
+      ctx.restore();
     }
 
     function spawnFirework(targetX, targetY, scale = 1) {
@@ -968,7 +1598,7 @@
     }
 
     function explodeFirework(fw) {
-      const count = Math.floor((reducedMotion ? 42 : 78) * fw.scale);
+      const count = Math.floor((reducedMotion ? 42 : 82) * fw.scale);
       const baseSpeed = (Math.random() * 1.8 + 3.2) * fw.scale;
 
       for (let i = 0; i < count; i++) {
@@ -989,7 +1619,7 @@
         });
       }
 
-      // 中心亮闪
+      // 中心金芒闪耀
       particles.push({
         x: fw.endX,
         y: fw.endY,
@@ -1007,8 +1637,8 @@
     }
 
     function spawnConfettiBurst() {
-      const count = reducedMotion ? 18 : 38;
-      const colors = ['#fff5d6', '#f7dc8a', '#ff6b52', '#e6a642', '#ffffff'];
+      const count = reducedMotion ? 16 : 36;
+      const colors = ['#fff5d6', '#f7dc8a', '#ff6c54', '#de4636', '#ffffff'];
       for (let i = 0; i < count; i++) {
         confetti.push({
           x: Math.random() * W,
@@ -1024,30 +1654,30 @@
       }
     }
 
-    let nextAmbientFw = performance.now() + 4500;
+    let nextAmbientFw = performance.now() + 4200;
     let nextCelebFw = 0;
     let nextConfettiTime = 0;
 
     function launchCelebrationSalvo() {
       const spots = [
-        [0.2, 0.24],
-        [0.8, 0.22],
-        [0.32, 0.14],
-        [0.68, 0.16],
-        [0.5, 0.12]
+        [0.18, 0.24],
+        [0.82, 0.22],
+        [0.3, 0.14],
+        [0.7, 0.16],
+        [0.5, 0.11]
       ];
       spots.forEach(([rx, ry], idx) => {
         setTimeout(() => {
           spawnFirework(W * rx, H * ry, 1.15);
-        }, idx * 260);
+        }, idx * 240);
       });
       spawnConfettiBurst();
+      showFloatingMotto(activeMode === 'cny' ? '喜气洋洋' : '三阳开泰');
     }
 
     function renderCanvas(now) {
-      // 拖尾透明清空，让烟花带柔和光轨
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = 'rgba(6, 7, 12, 0.26)';
+      ctx.fillStyle = 'rgba(6, 7, 13, 0.26)';
       ctx.fillRect(0, 0, W, H);
 
       // 1. 漂浮星尘
@@ -1065,31 +1695,49 @@
         ctx.fill();
       }
 
-      // 自动触发氛围烟花 / 盛典烟花
+      // 2. 缓缓飘落的金色五瓣梅花与金尘
+      for (const p of petals) {
+        p.phase += p.swaySpeed;
+        p.y += p.vy;
+        p.x += Math.sin(p.phase) * 0.35;
+        if (p.y > H + 12) {
+          p.y = -10;
+          p.x = Math.random() * W;
+        }
+        if (p.isPlum) {
+          drawPlumBlossom(p.x, p.y, p.r * 1.15, p.alpha * 0.78, p.phase * 0.5);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.52, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(247, 220, 138, ${(p.alpha * 0.7).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      // 自动氛围烟花 / 盛典烟花
       if (!reducedMotion) {
         if (currentMode === 'celebration') {
           if (now >= nextCelebFw) {
             spawnFirework(null, null, 0.9 + Math.random() * 0.35);
             if (Math.random() > 0.45) spawnFirework(null, null, 0.85);
-            nextCelebFw = now + 650 + Math.random() * 750;
+            nextCelebFw = now + 620 + Math.random() * 720;
           }
           if (now >= nextConfettiTime) {
             spawnConfettiBurst();
             nextConfettiTime = now + 1800;
           }
         } else {
-          // 平时倒计时模式：偶尔在两侧上方绽放轻柔远景烟花，绝不抢中央倒计时风头
           if (now >= nextAmbientFw) {
             const leftSide = Math.random() > 0.5;
             const x = leftSide ? W * (0.08 + Math.random() * 0.16) : W * (0.76 + Math.random() * 0.16);
-            const y = H * (0.1 + Math.random() * 0.2);
+            const y = H * (0.12 + Math.random() * 0.18);
             spawnFirework(x, y, 0.72);
-            nextAmbientFw = now + 9000 + Math.random() * 6500;
+            nextAmbientFw = now + 8500 + Math.random() * 6000;
           }
         }
       }
 
-      // 2. 升空烟花弹
+      // 3. 升空烟花弹
       ctx.globalCompositeOperation = 'lighter';
       for (let i = fireworks.length - 1; i >= 0; i--) {
         const fw = fireworks[i];
@@ -1112,7 +1760,7 @@
         }
       }
 
-      // 3. 绽放火星粒子
+      // 4. 绽放火星粒子
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         if (p.isFlash) {
@@ -1145,7 +1793,6 @@
           continue;
         }
 
-        // 绘制光尾
         if (p.trail.length > 1) {
           ctx.beginPath();
           ctx.moveTo(p.trail[0].x, p.trail[0].y);
@@ -1166,7 +1813,7 @@
         ctx.fill();
       }
 
-      // 4. 庆祝金箔纸屑
+      // 5. 庆祝金箔纸屑
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       for (let i = confetti.length - 1; i >= 0; i--) {
@@ -1190,49 +1837,52 @@
     }
 
     /* =========================================================
-       主时钟与倒计时渲染循环（毫秒级精准，不漂移）
+       主时钟与倒计时渲染循环
        ========================================================= */
+    function updateModeButtons() {
+      els.modeNyBtn.classList.toggle('active', activeMode === 'ny');
+      els.modeCnyBtn.classList.toggle('active', activeMode === 'cny');
+    }
+
     function updateClockAndCountdown(now) {
-      const hoursNow = now.getHours();
-      const minsNow = now.getMinutes();
-      const secsNow = now.getSeconds();
-
       els.liveDate.textContent = `${now.getMonth() + 1}月${now.getDate()}日`;
-      els.liveClock.textContent = `${pad2(hoursNow)}:${pad2(minsNow)}:${pad2(secsNow)}`;
+      els.liveClock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
 
-      const { target, targetYear, isNewYearPeriod } = getTargetState(now);
-      els.targetDateBadge.textContent = `目标 · ${formatDateBadge(target)}`;
-
-      const shouldCelebrate = isPreviewCelebrating || (isNewYearPeriod && !forcePreviewCountdown);
+      const state = getTargetState(now);
+      const shouldCelebrate = isPreviewCelebrating || (state.isNewYearPeriod && !forcePreviewCountdown);
 
       if (shouldCelebrate) {
         if (currentMode !== 'celebration') {
           const wasLiveZero = !isPreviewCelebrating && !forcePreviewCountdown;
-          setViewMode('celebration', targetYear, isPreviewCelebrating);
+          setViewMode('celebration', state, isPreviewCelebrating);
           if (wasLiveZero) {
             playMidnightChime();
-            triggeredMidnightForYear = targetYear;
+            triggeredMidnightKey = state.key;
           }
           launchCelebrationSalvo();
         } else {
-          els.celebYear.textContent = targetYear;
+          els.celebTitle.textContent = state.celebTitle;
+          els.celebYear.textContent = state.targetYear;
+          els.celebZodiacPill.textContent = state.celebPill;
         }
         return;
       }
 
       if (currentMode !== 'countdown') {
-        setViewMode('countdown', targetYear, false);
+        setViewMode('countdown', state, false);
       } else {
-        els.targetYearText.textContent = targetYear;
+        els.zodiacLabel.textContent = state.zodiacLabel;
+        els.zodiacSeal.textContent = state.sealText;
+        els.targetYearText.textContent = state.targetYear;
+        els.targetSubText.textContent = state.subTitle;
       }
 
-      const diff = target.getTime() - now.getTime();
-
+      const diff = state.target.getTime() - now.getTime();
       if (diff <= 0) {
-        if (triggeredMidnightForYear !== targetYear) {
-          triggeredMidnightForYear = targetYear;
+        if (triggeredMidnightKey !== state.key) {
+          triggeredMidnightKey = state.key;
           isPreviewCelebrating = false;
-          setViewMode('celebration', targetYear, false);
+          setViewMode('celebration', state, false);
           playMidnightChime();
           launchCelebrationSalvo();
         }
@@ -1246,7 +1896,6 @@
       const secs = totalSeconds % 60;
       const remainingMs = diff % 1000;
 
-      // 不足 24 小时自动隐藏“天”并将时分秒进一步放大
       if (days > 0) {
         els.countdownDisplay.classList.add('has-days');
         els.countdownDisplay.classList.remove('hours-only');
@@ -1255,13 +1904,12 @@
         els.countdownDisplay.classList.add('hours-only');
       }
 
-      // 最后 10 秒进入炽热红金脉冲状态
       if (totalSeconds <= 10) {
         document.body.classList.add('is-final-countdown');
-        els.headline.innerHTML = `即将迈入 <span class="year-highlight">${targetYear}</span> 年`;
+        els.headline.innerHTML = `<span>即将迈入</span><span class="year-highlight">${state.targetYear}</span><span class="zodiac-name-hl">${state.subTitle}</span>`;
       } else {
         document.body.classList.remove('is-final-countdown');
-        els.headline.innerHTML = `距 <span class="year-highlight">${targetYear}</span> 年 还有`;
+        els.headline.innerHTML = `<span>距</span><span class="year-highlight">${state.targetYear}</span><span class="zodiac-name-hl">${state.subTitle}</span><span>还有</span>`;
       }
 
       els.daysVal.textContent = pad2(days);
@@ -1269,7 +1917,6 @@
       els.minsVal.textContent = pad2(mins);
       els.secsVal.textContent = pad2(secs);
 
-      // 秒针跳动脉冲 + 最后 10 秒声波涟漪与提示音
       if (secs !== lastSecondShown) {
         lastSecondShown = secs;
         els.secsVal.classList.remove('tick-flash');
@@ -1282,7 +1929,6 @@
         }
       }
 
-      // 亚秒级精密进度条
       const subSecondProgress = 1 - remainingMs / 1000;
       els.precisionBar.style.transform = `scaleX(${subSecondProgress.toFixed(4)})`;
     }
@@ -1290,18 +1936,31 @@
     /* =========================================================
        交互按钮事件
        ========================================================= */
+    els.modeNyBtn.addEventListener('click', () => {
+      activeMode = 'ny';
+      isPreviewCelebrating = false;
+      forcePreviewCountdown = false;
+      lastSecondShown = -1;
+      updateModeButtons();
+      updateClockAndCountdown(new Date());
+    });
+
+    els.modeCnyBtn.addEventListener('click', () => {
+      activeMode = 'cny';
+      isPreviewCelebrating = false;
+      forcePreviewCountdown = false;
+      lastSecondShown = -1;
+      updateModeButtons();
+      updateClockAndCountdown(new Date());
+    });
+
     els.previewBtn.addEventListener('click', () => {
       const now = new Date();
       const { isNewYearPeriod } = getTargetState(now);
 
       if (currentMode === 'celebration') {
         if (isNewYearPeriod && !isPreviewCelebrating) {
-          // 1月1日当天点击“看倒计时”，预览下一年的倒计时
           forcePreviewCountdown = true;
-          isPreviewCelebrating = false;
-          els.previewBtn.textContent = '返回盛典';
-        } else if (isNewYearPeriod && forcePreviewCountdown) {
-          forcePreviewCountdown = false;
           isPreviewCelebrating = false;
         } else {
           isPreviewCelebrating = false;
@@ -1317,12 +1976,13 @@
       updateClockAndCountdown(new Date());
     });
 
-    els.fireworkBtn.addEventListener('click', (e) => {
+    els.fireworkBtn.addEventListener('click', () => {
       ensureAudio();
-      const rect = els.fireworkBtn.getBoundingClientRect();
-      const centerY = currentMode === 'celebration' ? H * 0.35 : Math.max(H * 0.16, rect.top - H * 0.55);
-      spawnFirework(W * 0.32, centerY, 1.05);
-      setTimeout(() => spawnFirework(W * 0.68, centerY - 20, 1.05), 180);
+      const y = currentMode === 'celebration' ? H * 0.34 : Math.max(H * 0.18, H * 0.24);
+      spawnFirework(W * 0.28, y, 1.08);
+      setTimeout(() => spawnFirework(W * 0.72, y - 18, 1.08), 180);
+      setTimeout(() => spawnFirework(W * 0.5, Math.max(H * 0.12, y - 55), 1.15), 360);
+      showFloatingMotto();
       if (currentMode === 'celebration') playMidnightChime();
     });
 
@@ -1345,7 +2005,7 @@
           await document.exitFullscreen();
         }
       } catch (err) {
-        // 部分移动浏览器不支持 Fullscreen API，静默降级
+        // 部分移动浏览器不支持全屏接口，静默降级
       }
     });
 
@@ -1355,26 +2015,26 @@
       els.fullscreenBtn.classList.toggle('active', isFull);
     });
 
-    // 庆祝模式下点击/轻触任意位置，在点击处绽放烟花
     document.querySelector('.stage').addEventListener('click', (e) => {
       if (currentMode === 'celebration') {
         ensureAudio();
         const x = e.clientX || W * 0.5;
         const y = Math.min(e.clientY || H * 0.35, H * 0.7);
-        spawnFirework(x, y, 1.15);
+        spawnFirework(x, y, 1.18);
       }
     });
 
     window.addEventListener('resize', () => {
       resizeCanvas();
-      initStars();
+      initSkyElements();
     });
 
     /* =========================================================
-       启动渲染循环
+       启动
        ========================================================= */
+    updateModeButtons();
     resizeCanvas();
-    initStars();
+    initSkyElements();
 
     function frameLoop() {
       const now = new Date();
